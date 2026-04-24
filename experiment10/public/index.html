@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar__brand">🎓 Student Management System</div>
+      <div class="navbar__badge">Experiment 10 | Node.js + MongoDB</div>
+    </header>
+
+    <main class="page-shell">
+      <section class="panel panel--form">
+        <div class="panel__header">
+          <h1 id="formHeading">Add New Student</h1>
+        </div>
+
+        <form id="studentForm" class="form-card">
+          <input type="hidden" id="editId" />
+
+          <label class="field-group">
+            <span>Name</span>
+            <input type="text" id="name" placeholder="Full Name" autocomplete="name" />
+          </label>
+
+          <label class="field-group">
+            <span>Email</span>
+            <input type="email" id="email" placeholder="Email Address" autocomplete="email" />
+          </label>
+
+          <label class="field-group">
+            <span>Course</span>
+            <input type="text" id="course" placeholder="Course / Branch" autocomplete="off" />
+          </label>
+
+          <div class="button-row">
+            <button type="submit" id="submitBtn" class="btn btn--primary">Add Student</button>
+            <button type="button" id="clearBtn" class="btn btn--ghost">Clear Form</button>
+          </div>
+
+          <div id="formMsg" class="status-message" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="panel panel--table">
+        <div class="panel__header panel__header--space">
+          <div>
+            <h2>All Students</h2>
+            <span class="badge" id="countBadge">0</span>
+          </div>
+          <button id="refreshBtn" class="btn btn--secondary">🔄 Refresh</button>
+        </div>
+
+        <div class="table-shell">
+          <div id="tableFeedback" class="table-feedback"></div>
+          <table class="student-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Course</th>
+                <th>Created At</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
